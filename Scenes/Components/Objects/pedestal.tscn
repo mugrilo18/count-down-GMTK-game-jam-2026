@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://diem21msfdnke"]
+
+[ext_resource type="PackedScene" uid="uid://conk0u30vvueq" path="res://Assets/Models/pedestal.fbx" id="1_h7jtj"]
+
+[node name="Pedestal" type="Node3D" unique_id=1564033990]
+
+[node name="pedestal" parent="." unique_id=1562598572 instance=ExtResource("1_h7jtj")]

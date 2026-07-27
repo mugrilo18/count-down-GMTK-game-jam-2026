@@ -1,0 +1,124 @@
+[gd_scene format=3 uid="uid://doqxlrrejqdw4"]
+
+[ext_resource type="Script" uid="uid://ccer0o6xv0u75" path="res://Scripts/Managers/game_manager.gd" id="1_8j60k"]
+[ext_resource type="PackedScene" uid="uid://2jx8xgp2ck5h" path="res://Scenes/Components/UI/HUD.tscn" id="1_a02cp"]
+[ext_resource type="Script" uid="uid://bfgxjjyy8vhu5" path="res://Scripts/Managers/controls.gd" id="2_8j60k"]
+[ext_resource type="PackedScene" uid="uid://diem21msfdnke" path="res://Scenes/Components/Objects/pedestal.tscn" id="3_5a7ea"]
+[ext_resource type="PackedScene" uid="uid://c8impgqae5xst" path="res://Scenes/Components/UI/pause_menu.tscn" id="3_fo5ed"]
+[ext_resource type="Theme" uid="uid://cctohkkdgdfp1" path="res://Assets/Themes/game_theme.tres" id="5_o06y3"]
+[ext_resource type="AudioStream" uid="uid://bifn1nuibp8u" path="res://Assets/Audio/Musics/Cyberpunk Moonlight Sonata.mp3" id="6_5ukr8"]
+[ext_resource type="Script" uid="uid://b3gkgfcfsp68p" path="res://Scripts/Managers/camera_manager.gd" id="7_0fj1v"]
+[ext_resource type="Shader" uid="uid://dl50bbv67vdtm" path="res://Assets/Shaders/light_floor.gdshader" id="8_5v1tr"]
+[ext_resource type="Texture2D" uid="uid://04qvbmbmsgwm" path="res://Assets/Texture/planks.png" id="9_5v1tr"]
+
+[sub_resource type="Environment" id="Environment_fo5ed"]
+background_mode = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_k7acu"]
+render_priority = 0
+shader = ExtResource("8_5v1tr")
+shader_parameter/wood_texture = ExtResource("9_5v1tr")
+shader_parameter/fade = 1.0
+shader_parameter/radius = 0.282000013395
+shader_parameter/softness = 0.2050000097375
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_o06y3"]
+
+[node name="World" type="Node3D" unique_id=826477779]
+
+[node name="Enviroment" type="Node" parent="." unique_id=2029073312]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Enviroment" unique_id=1350725811]
+environment = SubResource("Environment_fo5ed")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="Enviroment" unique_id=1548328106]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 10, 0)
+shadow_enabled = true
+spot_range = 15.0
+spot_angle = 34.66
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="Enviroment" unique_id=1109702149]
+transform = Transform3D(0.6347103, -0.6410726, 0.4314728, -0.562194, -8.5340154e-08, 0.8270054, -0.5301705, -0.76748025, -0.36040723, 3.4248543, 10, -5.884659)
+light_energy = 3.0
+shadow_enabled = true
+spot_range = 14.388123
+
+[node name="SpotLight3D3" type="SpotLight3D" parent="Enviroment" unique_id=536464747]
+transform = Transform3D(-0.31398976, 0.93868184, -0.14243208, -0.41310441, 1.8057365e-08, 0.9106837, 0.85484225, 0.34478465, 0.3877736, -3, 10, 6.2712955)
+light_energy = 3.0
+shadow_enabled = true
+spot_range = 15.0
+
+[node name="GameManager" type="Node" parent="." unique_id=1198480113 node_paths=PackedStringArray("hud", "countdown", "countdown_start", "countdown_start_txt")]
+script = ExtResource("1_8j60k")
+hud = NodePath("../HUD")
+countdown = NodePath("../Countdown")
+countdown_start = NodePath("../CountdownStart")
+countdown_start_txt = NodePath("../CanvasLayer/CountdownStart2")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=58263316]
+process_mode = 3
+
+[node name="CountdownStart2" type="Label" parent="CanvasLayer" unique_id=1046169928]
+process_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -35.5
+offset_top = -85.0
+offset_right = 35.5
+offset_bottom = 85.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme = ExtResource("5_o06y3")
+theme_type_variation = &"CountDownText"
+text = "3"
+
+[node name="Controls" type="Node" parent="." unique_id=56698392 node_paths=PackedStringArray("pause_menu", "hud")]
+process_mode = 3
+script = ExtResource("2_8j60k")
+pause_menu = NodePath("PauseMenu")
+hud = NodePath("../HUD")
+
+[node name="PauseMenu" parent="Controls" unique_id=1051711830 instance=ExtResource("3_fo5ed")]
+
+[node name="HUD" parent="." unique_id=333449019 node_paths=PackedStringArray("camera") instance=ExtResource("1_a02cp")]
+camera = NodePath("../CameraRotation/Camera3D")
+
+[node name="Countdown" type="Timer" parent="." unique_id=1315449532]
+wait_time = 15.0
+one_shot = true
+
+[node name="CountdownStart" type="Timer" parent="." unique_id=356759358]
+wait_time = 3.0
+one_shot = true
+
+[node name="Pedestal" parent="." unique_id=1564033990 instance=ExtResource("3_5a7ea")]
+
+[node name="SpawnPoint" type="Marker3D" parent="." unique_id=1013545225]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.16139, 0)
+
+[node name="CameraRotation" type="Marker3D" parent="." unique_id=1022613137]
+
+[node name="Camera3D" type="Camera3D" parent="CameraRotation" unique_id=884979051]
+transform = Transform3D(0.70710677, -0.3535534, 0.6123724, 0, 0.8660254, 0.50000006, -0.70710677, -0.3535534, 0.6123724, 3, 5, 3)
+current = true
+script = ExtResource("7_0fj1v")
+
+[node name="Audio" type="Node" parent="." unique_id=1547241138]
+
+[node name="CyberpunkMoonlightSonata" type="AudioStreamPlayer" parent="Audio" unique_id=53583896]
+stream = ExtResource("6_5ukr8")
+volume_db = -80.0
+bus = &"Music"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1046436870]
+transform = Transform3D(5, 0, 0, 0, 0.1, 0, 0, 0, 5, 0, -0.055, 0)
+material_override = SubResource("ShaderMaterial_k7acu")
+mesh = SubResource("CylinderMesh_o06y3")
+
+[connection signal="timeout" from="Countdown" to="GameManager" method="_on_count_down_timeout"]
+[connection signal="timeout" from="CountdownStart" to="GameManager" method="_on_countdown_start_timeout"]

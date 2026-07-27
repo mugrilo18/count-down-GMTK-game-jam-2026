@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bvbldkhgp8r56"]
+
+[ext_resource type="Texture2D" uid="uid://d3q7j3v6ed80x" path="res://Assets/UI_icons/suit_hearts.png" id="1_5smnr"]
+
+[node name="Life" type="TextureRect" unique_id=2020707455]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_5smnr")

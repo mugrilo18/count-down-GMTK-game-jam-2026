@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c5pulvagv2yry"
+path="res://.godot/imported/No Hope.mp3-43eff438c800690f4d7bd54b38a01545.mp3str"
+
+[deps]
+
+source_file="res://Assets/Audio/Musics/No Hope.mp3"
+dest_files=["res://.godot/imported/No Hope.mp3-43eff438c800690f4d7bd54b38a01545.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

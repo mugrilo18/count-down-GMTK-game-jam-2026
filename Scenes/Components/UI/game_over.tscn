@@ -1,0 +1,130 @@
+[gd_scene format=3 uid="uid://b6dg1r5l7px1d"]
+
+[ext_resource type="Script" uid="uid://dfrlctk25mq1i" path="res://Scripts/UI/game_over.gd" id="1_2aao4"]
+[ext_resource type="Shader" uid="uid://dryn5vjahpani" path="res://Assets/Shaders/shader_bg.gdshader" id="2_fu2e5"]
+[ext_resource type="Theme" uid="uid://cctohkkdgdfp1" path="res://Assets/Themes/game_theme.tres" id="2_nmock"]
+[ext_resource type="Texture2D" uid="uid://bkbtphocxebey" path="res://Assets/Shaders/Patterns/pattern04.png" id="3_fu2e5"]
+[ext_resource type="PackedScene" uid="uid://cpafn7y0jvmtj" path="res://Scenes/Components/UI/highscore.tscn" id="3_nmock"]
+[ext_resource type="AudioStream" uid="uid://c5pulvagv2yry" path="res://Assets/Audio/Musics/No Hope.mp3" id="6_icqsm"]
+[ext_resource type="Texture2D" uid="uid://fkva038br3eb" path="res://Assets/UI_icons/GMTK Logo Default.png" id="7_4bh7p"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4bh7p"]
+shader = ExtResource("2_fu2e5")
+shader_parameter/scroll_speed = 0.02000000095
+shader_parameter/angle_degrees = 45.0
+shader_parameter/repeat_x = 6.0
+shader_parameter/repeat_y = 6.0
+shader_parameter/tint = Color(0, 0.3137255, 0.4, 1)
+
+[node name="GameOver" type="Control" unique_id=1191744955]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2aao4")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=257083673]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0.14117648, 0.22352941, 1)
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1849443469]
+material = SubResource("ShaderMaterial_4bh7p")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_fu2e5")
+stretch_mode = 6
+
+[node name="Panel" type="Panel" parent="." unique_id=544178128]
+custom_minimum_size = Vector2(800, 700)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -100.0
+offset_right = 100.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_nmock")
+theme_type_variation = &"PanelBig"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="Panel" unique_id=866452309]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -336.5
+offset_right = 336.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer2" unique_id=1736992657]
+layout_mode = 2
+size_flags_vertical = 0
+theme = ExtResource("2_nmock")
+theme_type_variation = &"TitleGameOver"
+text = "Game Over"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/VBoxContainer2" unique_id=783660622]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_constants/separation = 100
+alignment = 1
+
+[node name="Restart" type="Button" parent="Panel/VBoxContainer2/VBoxContainer" unique_id=1536202762]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme = ExtResource("2_nmock")
+theme_type_variation = &"MainMenuBtn"
+text = "Restart"
+
+[node name="MainMenu" type="Button" parent="Panel/VBoxContainer2/VBoxContainer" unique_id=1659471465]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme = ExtResource("2_nmock")
+theme_type_variation = &"MainMenuBtn"
+text = "Main menu"
+
+[node name="Highscore" parent="." unique_id=1939788847 instance=ExtResource("3_nmock")]
+layout_mode = 1
+offset_right = -1570.0
+offset_bottom = -880.0
+
+[node name="Audio" type="Node" parent="." unique_id=389191067]
+
+[node name="NoHope" type="AudioStreamPlayer" parent="Audio" unique_id=1249287575]
+stream = ExtResource("6_icqsm")
+volume_db = -20.0
+bus = &"Music"
+
+[node name="LogoGMTK" type="TextureRect" parent="." unique_id=1322987687]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -200.0
+offset_right = 200.0
+grow_vertical = 0
+texture = ExtResource("7_4bh7p")
+expand_mode = 1
+
+[connection signal="button_down" from="Panel/VBoxContainer2/VBoxContainer/Restart" to="." method="_on_restart_button_down"]
+[connection signal="button_down" from="Panel/VBoxContainer2/VBoxContainer/MainMenu" to="." method="_on_button_button_down"]

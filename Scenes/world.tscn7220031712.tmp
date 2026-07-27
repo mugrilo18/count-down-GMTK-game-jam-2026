@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://doqxlrrejqdw4"]
+
+[ext_resource type="Script" uid="uid://ccer0o6xv0u75" path="res://Scripts/game_manager.gd" id="1_8j60k"]
+[ext_resource type="PackedScene" uid="uid://2jx8xgp2ck5h" path="res://Scenes/Components/UI/HUD.tscn" id="1_a02cp"]
+[ext_resource type="PackedScene" uid="uid://diem21msfdnke" path="res://Scenes/Components/Objects/pedestal.tscn" id="3_5a7ea"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_5a7ea"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_8j60k"]
+sky_material = SubResource("ProceduralSkyMaterial_5a7ea")
+
+[sub_resource type="Environment" id="Environment_fo5ed"]
+background_mode = 1
+sky = SubResource("Sky_8j60k")
+ambient_light_source = 3
+tonemap_mode = 2
+ssao_enabled = true
+ssil_enabled = true
+
+[node name="World" type="Node3D" unique_id=826477779]
+
+[node name="Enviroment" type="Node" parent="." unique_id=2029073312]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Enviroment" unique_id=1350725811]
+environment = SubResource("Environment_fo5ed")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Enviroment" unique_id=1950955301]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="GameManager" type="Node" parent="." unique_id=1198480113 node_paths=PackedStringArray("hud", "countdown")]
+script = ExtResource("1_8j60k")
+hud = NodePath("../HUD")
+countdown = NodePath("../Countdown")
+
+[node name="GoalSettings" type="Node" parent="." unique_id=95697349]
+
+[node name="HUD" parent="." unique_id=333449019 instance=ExtResource("1_a02cp")]
+
+[node name="Pedestal" parent="." unique_id=1564033990 instance=ExtResource("3_5a7ea")]
+
+[node name="Countdown" type="Timer" parent="." unique_id=1315449532]
+wait_time = 3.0
+one_shot = true
+
+[node name="SpawnPoint" type="Marker3D" parent="." unique_id=1013545225]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.16139, 0)
+
+[node name="CameraRotation" type="Marker3D" parent="." unique_id=1022613137]
+
+[node name="Camera3D" type="Camera3D" parent="CameraRotation" unique_id=884979051]
+transform = Transform3D(0.7071068, -0.35355338, 0.61237246, 0, 0.8660254, 0.50000006, -0.7071068, -0.35355338, 0.61237246, 3, 5, 3)
+
+[connection signal="timeout" from="Countdown" to="GameManager" method="_on_count_down_timeout"]

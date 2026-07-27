@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://cpafn7y0jvmtj"]
+
+[ext_resource type="Script" uid="uid://0tm78hgoit6f" path="res://Scripts/UI/highscore.gd" id="1_bjw3g"]
+[ext_resource type="Theme" uid="uid://cctohkkdgdfp1" path="res://Assets/Themes/game_theme.tres" id="2_vqca3"]
+
+[node name="Highscore" type="Control" unique_id=1939788847 node_paths=PackedStringArray("points")]
+custom_minimum_size = Vector2(350, 200)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_bjw3g")
+points = NodePath("HighScore/HighScoreContent/Points")
+
+[node name="HighScore" type="Panel" parent="." unique_id=748076140]
+custom_minimum_size = Vector2(350, 200)
+layout_mode = 1
+offset_left = 1450.0
+offset_top = 460.0
+offset_right = 1800.0
+offset_bottom = 660.0
+theme = ExtResource("2_vqca3")
+theme_type_variation = &"PanelMedium"
+
+[node name="HighScoreContent" type="VBoxContainer" parent="HighScore" unique_id=279239257]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -125.0
+offset_top = -80.5
+offset_right = 125.0
+offset_bottom = 80.5
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Title" type="Label" parent="HighScore/HighScoreContent" unique_id=868078192]
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("2_vqca3")
+theme_type_variation = &"TitleHighScore"
+text = "HIGH SCORE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Points" type="Label" parent="HighScore/HighScoreContent" unique_id=1944838167]
+layout_mode = 2
+size_flags_vertical = 2
+theme = ExtResource("2_vqca3")
+theme_type_variation = &"HighScorePoints"
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1

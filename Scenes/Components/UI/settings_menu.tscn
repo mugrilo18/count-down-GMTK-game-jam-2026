@@ -1,0 +1,208 @@
+[gd_scene format=3 uid="uid://35q2b1cqm2ce"]
+
+[ext_resource type="Script" uid="uid://ctk6myxe1xjmh" path="res://Scripts/UI/settings_menu.gd" id="1_8l3be"]
+[ext_resource type="Theme" uid="uid://cctohkkdgdfp1" path="res://Assets/Themes/game_theme.tres" id="2_w5880"]
+
+[node name="SettingsMenu" type="Control" unique_id=1364797039 node_paths=PackedStringArray("master_slider", "master_percent", "music_slider", "music_percent", "sfx_slider", "sfx_percent", "fullscreen_btn")]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8l3be")
+master_slider = NodePath("Panel/MarginContainer/VBoxContainer/AudioSection/MasterContent/SliderContent/MasterSlider")
+master_percent = NodePath("Panel/MarginContainer/VBoxContainer/AudioSection/MasterContent/SliderContent/Percentage")
+music_slider = NodePath("Panel/MarginContainer/VBoxContainer/AudioSection/MusicContent/SliderContent/MusicSlider")
+music_percent = NodePath("Panel/MarginContainer/VBoxContainer/AudioSection/MusicContent/SliderContent/Percentage")
+sfx_slider = NodePath("Panel/MarginContainer/VBoxContainer/AudioSection/SfxContent/SliderContent/SFXSlider")
+sfx_percent = NodePath("Panel/MarginContainer/VBoxContainer/AudioSection/SfxContent/SliderContent/Percentage")
+fullscreen_btn = NodePath("Panel/MarginContainer/VBoxContainer/ScreenSection/ContentScreenSection/HBoxContainer/FullScreen")
+
+[node name="Panel" type="Panel" parent="." unique_id=1959373763]
+custom_minimum_size = Vector2(700, 700)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -75.0
+offset_right = 250.0
+offset_bottom = 75.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_w5880")
+theme_type_variation = &"PanelMedium"
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=456912290]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MarginContainer" unique_id=227104625]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 20
+
+[node name="TitlePanel" type="Label" parent="Panel/MarginContainer/VBoxContainer" unique_id=565481782]
+layout_mode = 2
+theme = ExtResource("2_w5880")
+theme_type_variation = &"TitleScreen"
+text = "Settings"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScreenSection" type="VBoxContainer" parent="Panel/MarginContainer/VBoxContainer" unique_id=1282594458]
+layout_mode = 2
+
+[node name="TitleScreenSection" type="Label" parent="Panel/MarginContainer/VBoxContainer/ScreenSection" unique_id=217167114]
+layout_mode = 2
+theme = ExtResource("2_w5880")
+theme_type_variation = &"TitleSection"
+text = "Screen"
+vertical_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="Panel/MarginContainer/VBoxContainer/ScreenSection" unique_id=814313083]
+layout_mode = 2
+theme = ExtResource("2_w5880")
+theme_type_variation = &"SectionSeparator"
+
+[node name="ContentScreenSection" type="VBoxContainer" parent="Panel/MarginContainer/VBoxContainer/ScreenSection" unique_id=1665991017]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/MarginContainer/VBoxContainer/ScreenSection/ContentScreenSection" unique_id=2003208580]
+layout_mode = 2
+
+[node name="FullScreen" type="CheckBox" parent="Panel/MarginContainer/VBoxContainer/ScreenSection/ContentScreenSection/HBoxContainer" unique_id=1838700201]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "Fullscreen"
+
+[node name="AudioSection" type="VBoxContainer" parent="Panel/MarginContainer/VBoxContainer" unique_id=1234710706]
+layout_mode = 2
+
+[node name="TitleAudioSection" type="Label" parent="Panel/MarginContainer/VBoxContainer/AudioSection" unique_id=575536697]
+layout_mode = 2
+theme = ExtResource("2_w5880")
+theme_type_variation = &"TitleSection"
+text = "Audio"
+vertical_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="Panel/MarginContainer/VBoxContainer/AudioSection" unique_id=574624460]
+layout_mode = 2
+theme = ExtResource("2_w5880")
+theme_type_variation = &"SectionSeparator"
+
+[node name="MasterContent" type="VBoxContainer" parent="Panel/MarginContainer/VBoxContainer/AudioSection" unique_id=1190386150]
+layout_mode = 2
+
+[node name="TitleOption" type="Label" parent="Panel/MarginContainer/VBoxContainer/AudioSection/MasterContent" unique_id=370538121]
+layout_mode = 2
+theme = ExtResource("2_w5880")
+theme_type_variation = &"TitleOption"
+text = "Master"
+
+[node name="SliderContent" type="HBoxContainer" parent="Panel/MarginContainer/VBoxContainer/AudioSection/MasterContent" unique_id=1167997444]
+layout_mode = 2
+
+[node name="MasterSlider" type="HSlider" parent="Panel/MarginContainer/VBoxContainer/AudioSection/MasterContent/SliderContent" unique_id=758723063]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+theme = ExtResource("2_w5880")
+theme_type_variation = &"SliderOptions"
+max_value = 1.0
+step = 0.1
+value = 1.0
+
+[node name="Percentage" type="Label" parent="Panel/MarginContainer/VBoxContainer/AudioSection/MasterContent/SliderContent" unique_id=680262462]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+text = "100%"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MusicContent" type="VBoxContainer" parent="Panel/MarginContainer/VBoxContainer/AudioSection" unique_id=1560079965]
+layout_mode = 2
+
+[node name="TitleOption" type="Label" parent="Panel/MarginContainer/VBoxContainer/AudioSection/MusicContent" unique_id=1622084561]
+layout_mode = 2
+theme = ExtResource("2_w5880")
+theme_type_variation = &"TitleOption"
+text = "Music"
+
+[node name="SliderContent" type="HBoxContainer" parent="Panel/MarginContainer/VBoxContainer/AudioSection/MusicContent" unique_id=479878030]
+layout_mode = 2
+
+[node name="MusicSlider" type="HSlider" parent="Panel/MarginContainer/VBoxContainer/AudioSection/MusicContent/SliderContent" unique_id=143855804]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+theme = ExtResource("2_w5880")
+theme_type_variation = &"SliderOptions"
+max_value = 1.0
+step = 0.1
+value = 1.0
+
+[node name="Percentage" type="Label" parent="Panel/MarginContainer/VBoxContainer/AudioSection/MusicContent/SliderContent" unique_id=453618332]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+text = "100%"
+horizontal_alignment = 1
+
+[node name="SfxContent" type="VBoxContainer" parent="Panel/MarginContainer/VBoxContainer/AudioSection" unique_id=1811263423]
+layout_mode = 2
+
+[node name="TitleOption" type="Label" parent="Panel/MarginContainer/VBoxContainer/AudioSection/SfxContent" unique_id=1868111963]
+layout_mode = 2
+theme = ExtResource("2_w5880")
+theme_type_variation = &"TitleOption"
+text = "SFX"
+
+[node name="SliderContent" type="HBoxContainer" parent="Panel/MarginContainer/VBoxContainer/AudioSection/SfxContent" unique_id=1294899713]
+layout_mode = 2
+
+[node name="SFXSlider" type="HSlider" parent="Panel/MarginContainer/VBoxContainer/AudioSection/SfxContent/SliderContent" unique_id=1625328324]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+theme = ExtResource("2_w5880")
+theme_type_variation = &"SliderOptions"
+max_value = 1.0
+step = 0.1
+value = 1.0
+
+[node name="Percentage" type="Label" parent="Panel/MarginContainer/VBoxContainer/AudioSection/SfxContent/SliderContent" unique_id=812570833]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+text = "100%"
+horizontal_alignment = 1
+
+[node name="Apply" type="Button" parent="Panel/MarginContainer/VBoxContainer" unique_id=1756373028]
+custom_minimum_size = Vector2(150, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+theme = ExtResource("2_w5880")
+theme_type_variation = &"SettingsBtn"
+text = "Apply"
+
+[connection signal="toggled" from="Panel/MarginContainer/VBoxContainer/ScreenSection/ContentScreenSection/HBoxContainer/FullScreen" to="." method="_on_full_screen_toggled"]
+[connection signal="value_changed" from="Panel/MarginContainer/VBoxContainer/AudioSection/MasterContent/SliderContent/MasterSlider" to="." method="_on_master_slider_value_changed"]
+[connection signal="value_changed" from="Panel/MarginContainer/VBoxContainer/AudioSection/MusicContent/SliderContent/MusicSlider" to="." method="_on_music_slider_value_changed"]
+[connection signal="value_changed" from="Panel/MarginContainer/VBoxContainer/AudioSection/SfxContent/SliderContent/SFXSlider" to="." method="_on_sfx_slider_value_changed"]
+[connection signal="button_down" from="Panel/MarginContainer/VBoxContainer/Apply" to="." method="_on_apply_button_down"]

@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dgog7ai08pfo"]
+
+[ext_resource type="Script" uid="uid://61ifw1chyqvb" path="res://Scripts/Copmponents/ball.gd" id="1_ybekl"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8j60k"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_g4v7s"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_g4v7s"]
+
+[node name="Ball" type="RigidBody3D" unique_id=1986470367 node_paths=PackedStringArray("ball_mesh")]
+collision_layer = 2
+collision_mask = 7
+script = ExtResource("1_ybekl")
+ball_mesh = NodePath("MeshInstance3D")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=751987611]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_8j60k")
+mesh = SubResource("SphereMesh_g4v7s")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1573170465]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, 0, 0)
+shape = SubResource("SphereShape3D_g4v7s")

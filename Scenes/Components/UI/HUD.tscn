@@ -1,0 +1,385 @@
+[gd_scene format=3 uid="uid://2jx8xgp2ck5h"]
+
+[ext_resource type="Script" uid="uid://cduei5ruif6k6" path="res://Scripts/UI/color_config.gd" id="1_2tv8k"]
+[ext_resource type="Script" uid="uid://j8c0n0lqx70x" path="res://Scripts/UI/hud.gd" id="1_wbg7w"]
+[ext_resource type="Script" uid="uid://bvl8dcxrejyig" path="res://Scripts/UI/goal_content.gd" id="2_ki67o"]
+[ext_resource type="Theme" uid="uid://cctohkkdgdfp1" path="res://Assets/Themes/game_theme.tres" id="2_y8w51"]
+[ext_resource type="Script" uid="uid://eaf3e4whoaqg" path="res://Scripts/UI/score_panel.gd" id="4_uivr3"]
+[ext_resource type="AudioStream" uid="uid://ci11bxqt64y5m" path="res://Assets/Audio/SFX/Error or failed.mp3" id="6_tcqxm"]
+[ext_resource type="AudioStream" uid="uid://dul7a3giuqles" path="res://Assets/Audio/SFX/sd_0.mp3" id="7_8lu6q"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2ex8m"]
+bg_color = Color(0.23736843, 0.26513037, 0.23506767, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="Theme" id="Theme_52bns"]
+BgSlidersHolder/base_type = &"Panel"
+BgSlidersHolder/styles/panel = SubResource("StyleBoxFlat_2ex8m")
+
+[sub_resource type="Animation" id="Animation_tliwc"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Panel:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_8lu6q"]
+resource_name = "hit"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Panel:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tliwc"]
+_data = {
+&"RESET": SubResource("Animation_tliwc"),
+&"hit": SubResource("Animation_8lu6q")
+}
+
+[node name="HUD" type="CanvasLayer" unique_id=333449019 node_paths=PackedStringArray("goal_content", "color_config", "score_panel", "countdown", "animation")]
+script = ExtResource("1_wbg7w")
+goal_content = NodePath("MarginContainer/VBoxContainer/GoalContent")
+color_config = NodePath("MarginContainer/VBoxContainer/ColorConfig")
+score_panel = NodePath("MarginContainer/ScorePanel")
+countdown = NodePath("MarginContainer/CountDown")
+animation = NodePath("AnimationPlayer")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1244257096]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="CountDown" type="Label" parent="MarginContainer" unique_id=1184293910]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 2
+theme = ExtResource("2_y8w51")
+theme_type_variation = &"CountDownText"
+text = "15.00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScorePanel" type="Panel" parent="MarginContainer" unique_id=516748341 node_paths=PackedStringArray("life_container", "score_points", "hud", "life_charge_container")]
+custom_minimum_size = Vector2(250, 150)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme = ExtResource("2_y8w51")
+theme_type_variation = &"PanelSmall"
+script = ExtResource("4_uivr3")
+life_container = NodePath("MarginContainer/VBoxContainer/LifeHolder")
+score_points = NodePath("MarginContainer/VBoxContainer/ScorePoints")
+hud = NodePath("../..")
+life_charge_container = NodePath("../ChargeLife")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/ScorePanel" unique_id=135147267]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/ScorePanel/MarginContainer" unique_id=1975629572]
+layout_mode = 2
+alignment = 1
+
+[node name="LifeHolder" type="HBoxContainer" parent="MarginContainer/ScorePanel/MarginContainer/VBoxContainer" unique_id=674935641]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="ScorePoints" type="Label" parent="MarginContainer/ScorePanel/MarginContainer/VBoxContainer" unique_id=113634435]
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("2_y8w51")
+theme_type_variation = &"ScoreText"
+text = "Score: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1321116046]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 100
+
+[node name="GoalContent" type="Panel" parent="MarginContainer/VBoxContainer" unique_id=1413833090 node_paths=PackedStringArray("goal_color", "countdown_txt", "values_goal_color_txt")]
+custom_minimum_size = Vector2(350, 350)
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("2_y8w51")
+theme_type_variation = &"PanelSmall"
+script = ExtResource("2_ki67o")
+goal_color = NodePath("ContentHolder/Panel/GoalColor")
+countdown_txt = NodePath("../../CountDown")
+values_goal_color_txt = NodePath("ContentHolder/ValuesGoalColor")
+
+[node name="ContentHolder" type="VBoxContainer" parent="MarginContainer/VBoxContainer/GoalContent" unique_id=1413539680]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -133.5
+offset_top = -93.5
+offset_right = 133.5
+offset_bottom = 93.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="MarginContainer/VBoxContainer/GoalContent/ContentHolder" unique_id=2050112273]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("2_y8w51")
+theme_type_variation = &"PanelBorders"
+
+[node name="GoalColor" type="ColorRect" parent="MarginContainer/VBoxContainer/GoalContent/ContentHolder/Panel" unique_id=1212736716]
+custom_minimum_size = Vector2(180, 180)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -70.0
+offset_top = -70.0
+offset_right = 70.0
+offset_bottom = 70.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+
+[node name="ValuesGoalColor" type="Label" parent="MarginContainer/VBoxContainer/GoalContent/ContentHolder" unique_id=1254474616]
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("2_y8w51")
+text = "Red: 0.00 | Green: 0.00 | Blue: 0.00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ColorConfig" type="Panel" parent="MarginContainer/VBoxContainer" unique_id=1621960993 node_paths=PackedStringArray("red_value_txt", "green_value_txt", "blue_value_txt", "color_visual")]
+custom_minimum_size = Vector2(350, 300)
+layout_mode = 2
+theme = ExtResource("2_y8w51")
+theme_type_variation = &"PanelSmall"
+script = ExtResource("1_2tv8k")
+red_value_txt = NodePath("ContentHolder/MarginContainer/ContentHolder/Red/RedValue")
+green_value_txt = NodePath("ContentHolder/MarginContainer/ContentHolder/Green/GreenValue")
+blue_value_txt = NodePath("ContentHolder/MarginContainer/ContentHolder/Blue/BlueValue")
+color_visual = NodePath("ContentHolder/Border/ColorRect")
+
+[node name="ContentHolder" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ColorConfig" unique_id=2109472338]
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -175.0
+offset_top = -135.5
+offset_right = 175.0
+offset_bottom = 135.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 15
+
+[node name="Border" type="Panel" parent="MarginContainer/VBoxContainer/ColorConfig/ContentHolder" unique_id=290853123]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("2_y8w51")
+theme_type_variation = &"PanelBorders"
+
+[node name="ColorRect" type="ColorRect" parent="MarginContainer/VBoxContainer/ColorConfig/ContentHolder/Border" unique_id=881671558]
+custom_minimum_size = Vector2(130, 130)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -50.0
+offset_right = 50.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/ColorConfig/ContentHolder" unique_id=520963759]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
+
+[node name="ContentHolder" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ColorConfig/ContentHolder/MarginContainer" unique_id=1309370144]
+layout_mode = 2
+
+[node name="Red" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ColorConfig/ContentHolder/MarginContainer/ContentHolder" unique_id=1533246369]
+layout_mode = 2
+size_flags_vertical = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ColorConfig/ContentHolder/MarginContainer/ContentHolder/Red" unique_id=1147476324]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "RED"
+vertical_alignment = 1
+
+[node name="RedSlider" type="HSlider" parent="MarginContainer/VBoxContainer/ColorConfig/ContentHolder/MarginContainer/ContentHolder/Red" unique_id=1288753055]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="RedValue" type="Label" parent="MarginContainer/VBoxContainer/ColorConfig/ContentHolder/MarginContainer/ContentHolder/Red" unique_id=1111308450]
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "1.00"
+vertical_alignment = 1
+
+[node name="Green" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ColorConfig/ContentHolder/MarginContainer/ContentHolder" unique_id=1517161209]
+layout_mode = 2
+size_flags_vertical = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ColorConfig/ContentHolder/MarginContainer/ContentHolder/Green" unique_id=1948481328]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "GREEN"
+vertical_alignment = 1
+
+[node name="GreenSlider" type="HSlider" parent="MarginContainer/VBoxContainer/ColorConfig/ContentHolder/MarginContainer/ContentHolder/Green" unique_id=385355621]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="GreenValue" type="Label" parent="MarginContainer/VBoxContainer/ColorConfig/ContentHolder/MarginContainer/ContentHolder/Green" unique_id=1403143921]
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "1.00"
+vertical_alignment = 1
+
+[node name="Blue" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ColorConfig/ContentHolder/MarginContainer/ContentHolder" unique_id=1040857141]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ColorConfig/ContentHolder/MarginContainer/ContentHolder/Blue" unique_id=1378246936]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "BLUE"
+vertical_alignment = 1
+
+[node name="BlueSlider" type="HSlider" parent="MarginContainer/VBoxContainer/ColorConfig/ContentHolder/MarginContainer/ContentHolder/Blue" unique_id=671282410]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="BlueValue" type="Label" parent="MarginContainer/VBoxContainer/ColorConfig/ContentHolder/MarginContainer/ContentHolder/Blue" unique_id=657479567]
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "1.00"
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="MarginContainer/VBoxContainer/ColorConfig/ContentHolder" unique_id=1518467070]
+layout_mode = 2
+size_flags_vertical = 4
+theme = SubResource("Theme_52bns")
+theme_type_variation = &"BgSlidersHolder"
+
+[node name="ChargeLife" type="VBoxContainer" parent="MarginContainer" unique_id=1831330374]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+
+[node name="Panel" type="Panel" parent="." unique_id=98058848]
+visible = false
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 1900.0
+offset_bottom = 1060.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2_y8w51")
+theme_type_variation = &"DamagePanel"
+
+[node name="Audio" type="Node" parent="." unique_id=1620630797]
+
+[node name="ErrorOrFailed" type="AudioStreamPlayer" parent="Audio" unique_id=860018760]
+stream = ExtResource("6_tcqxm")
+volume_db = -20.0
+bus = &"SFX"
+
+[node name="Sd0" type="AudioStreamPlayer" parent="Audio" unique_id=2127365766]
+stream = ExtResource("7_8lu6q")
+volume_db = -10.0
+bus = &"SFX"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1944035761]
+libraries/ = SubResource("AnimationLibrary_tliwc")
+
+[connection signal="value_changed" from="MarginContainer/VBoxContainer/ColorConfig/ContentHolder/MarginContainer/ContentHolder/Red/RedSlider" to="MarginContainer/VBoxContainer/ColorConfig" method="_on_red_slider_value_changed"]
+[connection signal="value_changed" from="MarginContainer/VBoxContainer/ColorConfig/ContentHolder/MarginContainer/ContentHolder/Green/GreenSlider" to="MarginContainer/VBoxContainer/ColorConfig" method="_on_green_slider_value_changed"]
+[connection signal="value_changed" from="MarginContainer/VBoxContainer/ColorConfig/ContentHolder/MarginContainer/ContentHolder/Blue/BlueSlider" to="MarginContainer/VBoxContainer/ColorConfig" method="_on_blue_slider_value_changed"]

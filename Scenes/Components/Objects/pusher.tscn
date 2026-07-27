@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://c57pnle86ggl5"]
+
+[ext_resource type="PackedScene" uid="uid://dx77bon4ukahv" path="res://Assets/Models/pusher.fbx" id="1_5xqks"]
+
+[node name="Pusher" type="Node3D" unique_id=1403492594]
+
+[node name="pusher" parent="." unique_id=770012903 instance=ExtResource("1_5xqks")]

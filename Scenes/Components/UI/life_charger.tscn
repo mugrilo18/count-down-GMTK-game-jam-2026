@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cqlglde6kmhg1"]
+
+[ext_resource type="Texture2D" uid="uid://cq4sgv54owdgh" path="res://Assets/UI_icons/d3_outline.png" id="1_1q83g"]
+
+[node name="TextureRect" type="TextureRect" unique_id=575133982]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_1q83g")
